@@ -1,0 +1,1566 @@
+{
+  "TASKS": [
+    {
+      "title": "离散数学期中考试",
+      "dueDate": "2026-06-05T15:59:00.000Z",
+      "id": "t_1780364539352_w68q5",
+      "createdAt": "2026-06-02T01:42:19.352Z",
+      "status": "done",
+      "subtaskIds": [],
+      "parentId": null,
+      "actualMinutes": 13,
+      "repeat": null,
+      "courseId": null,
+      "estimatedMinutes": 0,
+      "note": "",
+      "completedAt": "2026-06-16T13:33:10.986Z",
+      "priority": "medium",
+      "category": "exam"
+    },
+    {
+      "title": "操作系统期中考试",
+      "dueDate": "2026-06-16T14:01:00.000Z",
+      "id": "t_1781615174253_m1u18",
+      "createdAt": "2026-06-16T13:06:14.253Z",
+      "status": "done",
+      "subtaskIds": [],
+      "parentId": null,
+      "actualMinutes": 0,
+      "repeat": null,
+      "courseId": null,
+      "estimatedMinutes": 0,
+      "note": "",
+      "completedAt": "2026-06-16T13:07:50.066Z",
+      "priority": "medium",
+      "category": "homework"
+    },
+    {
+      "title": "修改web网页",
+      "note": "",
+      "dueDate": "2026-06-16T13:39:00.000Z",
+      "priority": "medium",
+      "category": "homework",
+      "estimatedMinutes": 0,
+      "courseId": null,
+      "repeat": null,
+      "id": "t_1781617186243_w30ha",
+      "createdAt": "2026-06-16T13:39:46.243Z",
+      "status": "done",
+      "subtaskIds": [],
+      "parentId": null,
+      "actualMinutes": 0,
+      "completedAt": "2026-06-16T13:46:36.824Z"
+    },
+    {
+      "title": "整理算法设计习题",
+      "note": "",
+      "dueDate": "2026-06-16T13:40:00.000Z",
+      "priority": "medium",
+      "category": "homework",
+      "estimatedMinutes": 0,
+      "courseId": null,
+      "repeat": null,
+      "id": "t_1781617221660_ng2qq",
+      "createdAt": "2026-06-16T13:40:21.660Z",
+      "status": "done",
+      "subtaskIds": [],
+      "parentId": null,
+      "actualMinutes": 0,
+      "completedAt": "2026-06-16T13:44:35.896Z"
+    },
+    {
+      "title": "操作系统实验",
+      "note": "",
+      "dueDate": "2026-06-17T16:37:00.000Z",
+      "priority": "medium",
+      "category": "homework",
+      "estimatedMinutes": 0,
+      "courseId": null,
+      "repeat": null,
+      "id": "t_1781685487621_rqwxe",
+      "createdAt": "2026-06-17T08:38:07.621Z",
+      "status": "done",
+      "subtaskIds": [],
+      "parentId": null,
+      "actualMinutes": 0,
+      "completedAt": "2026-06-17T08:53:43.095Z"
+    }
+  ],
+  "COURSES": [
+    {
+      "name": "教育心理学",
+      "teacher": "柳加仁",
+      "room": "JE105",
+      "weekday": 1,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "id": "c_1779869720496_pu42p",
+      "color": "#607D8B"
+    },
+    {
+      "name": "数字图像处理",
+      "teacher": "张元科",
+      "room": "JC401",
+      "weekday": 3,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "id": "c_1779882805578_5x8xu",
+      "color": "#607D8B"
+    },
+    {
+      "name": "体育-篮球提高课",
+      "teacher": "王哲",
+      "room": "东篮球场02",
+      "weekday": 3,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "id": "c_1779882956748_zt9l9",
+      "color": "#00BCD4",
+      "weekType": "odd"
+    },
+    {
+      "name": "算法设计与分析",
+      "teacher": "任平红",
+      "room": "JS317",
+      "weekday": 3,
+      "startPeriod": 5,
+      "endPeriod": 6,
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "id": "c_1779884706337_njxxx",
+      "color": "#2196F3",
+      "weekType": "odd"
+    },
+    {
+      "name": "数字图像处理",
+      "teacher": "张元科",
+      "room": "JS317",
+      "weekday": 3,
+      "startPeriod": 5,
+      "endPeriod": 6,
+      "weeks": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "id": "c_1779884750546_n38k7",
+      "color": "#9C27B0",
+      "weekType": "even"
+    },
+    {
+      "name": "人工智能",
+      "teacher": "魏冰冰",
+      "room": "JS317",
+      "weekday": 3,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "weekType": "odd",
+      "id": "c_1779891878407_6xt59",
+      "color": "#F44336"
+    },
+    {
+      "name": "操作系统",
+      "teacher": "王华",
+      "room": "JS317",
+      "weekday": 3,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": [
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "weekType": "even",
+      "id": "c_1779891927423_g7cw4",
+      "color": "#2196F3"
+    },
+    {
+      "name": "现代教育技术应用",
+      "teacher": "",
+      "room": "",
+      "weekday": 3,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779892086665_vs8kk",
+      "color": "#FF9800"
+    },
+    {
+      "name": "艺术导论",
+      "teacher": "王凯",
+      "room": "JA106",
+      "weekday": 1,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "weekType": "all",
+      "id": "c_1779892198448_wizm5",
+      "color": "#9C27B0"
+    },
+    {
+      "name": "人工智能",
+      "teacher": "魏冰冰",
+      "room": "JC408",
+      "weekday": 1,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779893037979_q1kau",
+      "color": "#00BCD4"
+    },
+    {
+      "name": "编译原理",
+      "teacher": "陈矗",
+      "room": "JS104",
+      "weekday": 1,
+      "startPeriod": 5,
+      "endPeriod": 6,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779893125405_31097",
+      "color": "#795548"
+    },
+    {
+      "name": "大学英语4",
+      "teacher": "岳园园",
+      "room": "JB302",
+      "weekday": 1,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779893267483_c8g71",
+      "color": "#9C27B0"
+    },
+    {
+      "name": "Web程序设计基础",
+      "teacher": "刘清秀",
+      "room": "JS317",
+      "weekday": 2,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779893557573_q7qkr",
+      "color": "#4CAF50"
+    },
+    {
+      "name": "编译原理",
+      "teacher": "陈矗",
+      "room": "JS318",
+      "weekday": 2,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17
+      ],
+      "weekType": "odd",
+      "id": "c_1779896349967_grixe",
+      "color": "#00BCD4"
+    },
+    {
+      "name": "计算机网络",
+      "teacher": "吴俊华",
+      "room": "JS317",
+      "weekday": 2,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "weekType": "even",
+      "id": "c_1779896453803_vrf0t",
+      "color": "#9C27B0"
+    },
+    {
+      "name": "教育学基础",
+      "teacher": "高庆蓬",
+      "room": "JA101",
+      "weekday": 2,
+      "startPeriod": 5,
+      "endPeriod": 7,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "weekType": "all",
+      "id": "c_1779896492840_qsmz7",
+      "color": "#607D8B"
+    },
+    {
+      "name": "形势与政策专题四",
+      "teacher": "",
+      "room": "JA106",
+      "weekday": 2,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "weekType": "all",
+      "id": "c_1779896548086_0e6ed",
+      "color": "#9C27B0"
+    },
+    {
+      "name": "离散数学",
+      "teacher": "孔祥真",
+      "room": "JC408",
+      "weekday": 4,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "weekType": "all",
+      "id": "c_1779896605114_vqlyw",
+      "color": "#FF9800"
+    },
+    {
+      "name": "操作系统",
+      "teacher": "王华",
+      "room": "JC406",
+      "weekday": 4,
+      "startPeriod": 5,
+      "endPeriod": 7,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779896652842_t8vaj",
+      "color": "#FF9800"
+    },
+    {
+      "name": "算法设计与分析",
+      "teacher": "任平红",
+      "room": "JS104",
+      "weekday": 4,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779896697846_5gonr",
+      "color": "#795548"
+    },
+    {
+      "name": "离散数学",
+      "teacher": "孔祥真",
+      "room": "JC408",
+      "weekday": 5,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "weekType": "all",
+      "id": "c_1779896734971_u6l8n",
+      "color": "#00BCD4"
+    },
+    {
+      "name": "计算机网络",
+      "teacher": "吴俊华",
+      "room": "JC401",
+      "weekday": 5,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "weekType": "all",
+      "id": "c_1779896767876_m6hh7",
+      "color": "#2196F3"
+    },
+    {
+      "name": "毛泽东思想和中国特色社会主义理论体系概论",
+      "teacher": "韩凯辉",
+      "room": "JS305",
+      "weekday": 5,
+      "startPeriod": 5,
+      "endPeriod": 7,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "weekType": "all",
+      "id": "c_1779896818766_9ste0",
+      "color": "#FF9800"
+    },
+    {
+      "name": "Web程序设计基础",
+      "teacher": "刘清秀",
+      "room": "JS317",
+      "weekday": 3,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": [
+        2,
+        4,
+        6,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "weekType": "even",
+      "id": "c_1780362882886_ikk9s",
+      "color": "#F44336"
+    }
+  ],
+  "POMODORO": [
+    {
+      "id": "p_1780362478992_nu278",
+      "taskId": null,
+      "startedAt": "2026-06-02T01:05:58.987Z",
+      "duration": 120,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780362553113_tp961",
+      "taskId": null,
+      "startedAt": "2026-06-02T01:05:58.987Z",
+      "duration": 13,
+      "type": "focus",
+      "interrupted": true
+    },
+    {
+      "id": "p_1780364598662_hbmqo",
+      "taskId": null,
+      "startedAt": "2026-06-02T01:41:12.657Z",
+      "duration": 120,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780391794146_uaeza",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:14:35.171Z",
+      "duration": 120,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780392053238_c938r",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:14:35.171Z",
+      "duration": 120,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780392906036_mhiv3",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:32:30.271Z",
+      "duration": 120,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780393005064_h068z",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:35:46.073Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780393126017_xd303",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:35:46.073Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780393447944_7n4tf",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:35:46.073Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780393561925_r26x6",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:45:02.739Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780394035889_x1xae",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T09:45:02.739Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780394585361_q5wa6",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T10:02:06.365Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1780394705690_w2eu3",
+      "taskId": "t_1780364539352_w68q5",
+      "startedAt": "2026-06-02T10:02:06.365Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781662677960_bni8l",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:16:58.958Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781662798253_flx6z",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:18:58.252Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781662918868_298w8",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:20:58.426Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781663243146_vkb3w",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:22:59.867Z",
+      "duration": 46,
+      "type": "focus",
+      "interrupted": true
+    },
+    {
+      "id": "p_1781663668879_2qe60",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:33:30.659Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781664047903_rxt73",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:39:47.901Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781664170558_z2szf",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:42:39.553Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781664293748_ll500",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:43:58.746Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665004075_51m8t",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:55:45.072Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665124244_1ljdw",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:57:44.243Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665244409_04qdl",
+      "taskId": null,
+      "startedAt": "2026-06-17T02:59:44.406Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665306823_4j403",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:01:11.820Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665426991_tqs5x",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:02:46.989Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665489044_fot3z",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:04:02.038Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665609214_e7va2",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:05:49.214Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665729385_e8pmn",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:07:49.383Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665851341_hyivt",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:09:59.341Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781665971509_w99ip",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:11:51.507Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666119878_2haqg",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:13:51.878Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666354468_qap1b",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:18:55.467Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666478935_8y4u2",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:21:17.933Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666503866_mn6ji",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:20:14.881Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666602508_t8gux",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:22:22.508Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666664883_ws0by",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:24:11.882Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666787873_6fmd3",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:25:30.636Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666850877_0j1yd",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:27:12.954Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666919894_1h6bh",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:28:16.892Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781666982872_zdn5k",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:29:19.694Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781667092879_ud25u",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:30:39.081Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781667307725_965vg",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:34:08.719Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781667512994_qj4w4",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:37:33.988Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781667731873_9ygmp",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:40:54.870Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781667905732_cvoqz",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:44:05.728Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781668151501_zfv8q",
+      "taskId": null,
+      "startedAt": "2026-06-17T03:48:11.495Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781678292626_5jdi2",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:37:39.570Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781678614224_km62f",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:42:33.989Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781678736605_qqkoa",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:44:38.554Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781678844340_qhhjb",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:47:17.278Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781678914696_lh1u7",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:48:00.642Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781679015656_wppj3",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:49:24.831Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781679083566_jnmhz",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:51:18.507Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781679207294_2kexi",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:52:27.243Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781679319402_4gqoe",
+      "taskId": null,
+      "startedAt": "2026-06-17T06:54:25.345Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781690634664_vj1j5",
+      "taskId": null,
+      "startedAt": "2026-06-17T10:03:28.605Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781690738646_s5trh",
+      "taskId": null,
+      "startedAt": "2026-06-17T10:04:37.294Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781693692479_ln7l9",
+      "taskId": null,
+      "startedAt": "2026-06-17T10:53:28.469Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781693725882_w34cd",
+      "taskId": null,
+      "startedAt": "2026-06-17T10:55:24.492Z",
+      "duration": 30,
+      "type": "focus",
+      "interrupted": true
+    },
+    {
+      "id": "p_1781694332216_xu3f6",
+      "taskId": null,
+      "startedAt": "2026-06-17T11:05:31.541Z",
+      "duration": 37,
+      "type": "focus",
+      "interrupted": true
+    },
+    {
+      "id": "p_1781694399367_2uft1",
+      "taskId": null,
+      "startedAt": "2026-06-17T11:05:39.315Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781694519692_dkbtu",
+      "taskId": null,
+      "startedAt": "2026-06-17T11:07:39.636Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    },
+    {
+      "id": "p_1781694626603_1lp7p",
+      "taskId": null,
+      "startedAt": "2026-06-17T11:09:39.947Z",
+      "duration": 46,
+      "type": "focus",
+      "interrupted": true
+    },
+    {
+      "id": "p_1781694714313_x3o4j",
+      "taskId": null,
+      "startedAt": "2026-06-17T11:10:58.254Z",
+      "duration": 60,
+      "type": "focus",
+      "interrupted": false
+    }
+  ],
+  "POMODORO_CONFIG": {
+    "focusMinutes": 1,
+    "shortBreakMinutes": 1,
+    "longBreakMinutes": 1,
+    "cyclesBeforeLong": 10,
+    "dailyGoalMinutes": 510,
+    "monthlyGoalMinutes": 12000,
+    "semesterGoalMinutes": 60000,
+    "customQuotes": {
+      "low": [
+        "\"好的开始是成功的一半，继续加油！\"",
+        "\"刚热身呢，你的潜力远不止于此 💪\"",
+        "\"每一分钟都是在为未来铺路\"",
+        "\"起步就是胜利，保持节奏 🌱\""
+      ],
+      "mid": [
+        "\"状态不错，你正在变得更强！\"",
+        "\"稳扎稳打，你比想象中更优秀 ⚡\"",
+        "\"专注的你，闪闪发光 ✨\"",
+        "\"坚持就是胜利，你已经很棒了！\""
+      ],
+      "high": [
+        "\"今天的王者就是你！🔥\"",
+        "\"学霸模式已启动，无人能挡！\"",
+        "\"这个效率，未来的你会感谢现在 🚀\"",
+        "\"今天的努力，未来的收获 💎\"",
+        "\"极致专注，你就是传说！🌟\""
+      ]
+    }
+  },
+  "SKILLS": [
+    {
+      "id": "s_python",
+      "name": "Python",
+      "category": "language",
+      "targetHours": 100,
+      "manualProgress": 0
+    },
+    {
+      "id": "s_js",
+      "name": "JavaScript",
+      "category": "language",
+      "targetHours": 100,
+      "manualProgress": 0
+    },
+    {
+      "id": "s_java",
+      "name": "Java",
+      "category": "language",
+      "targetHours": 80,
+      "manualProgress": 0
+    },
+    {
+      "id": "s_cpp",
+      "name": "C/C++",
+      "category": "language",
+      "targetHours": 80,
+      "manualProgress": 0
+    },
+    {
+      "id": "s_sql",
+      "name": "SQL",
+      "category": "tool",
+      "targetHours": 50,
+      "manualProgress": 0
+    },
+    {
+      "id": "s_git",
+      "name": "Git",
+      "category": "tool",
+      "targetHours": 30,
+      "manualProgress": 0
+    },
+    {
+      "id": "s_algo",
+      "name": "算法",
+      "category": "theory",
+      "targetHours": 200,
+      "manualProgress": 0
+    }
+  ],
+  "PREFS": {
+    "lastView": "year",
+    "theme": "light",
+    "lastFilter": {
+      "priority": "all",
+      "category": "all",
+      "status": "all"
+    },
+    "dataVersion": 1,
+    "semester": {
+      "timeline": [
+        {
+          "id": "t_1780369360086_5lxio",
+          "type": "semester",
+          "name": "2025-2026学年第二学期",
+          "start": "2026-03-02",
+          "end": "2026-07-19"
+        },
+        {
+          "id": "t_1780390767322_wobqn",
+          "type": "break",
+          "name": "暑假",
+          "start": "2026-07-20",
+          "end": "2026-08-23"
+        }
+      ]
+    },
+    "colorStyle": "morandi"
+  },
+  "JOURNALS": [
+    {
+      "date": "2026-06-02",
+      "mood": "normal",
+      "title": "看电影",
+      "content": "开心",
+      "mediaIds": [
+        "media_1780365020026_7vc1i"
+      ],
+      "tags": [],
+      "id": "j_1780365023028_8g5tq",
+      "createdAt": "2026-06-02T01:50:23.028Z"
+    },
+    {
+      "date": "2026-05-31",
+      "mood": "happy",
+      "title": "周末",
+      "content": "看了电影 吃了烤鱼",
+      "mediaIds": [],
+      "id": "j_1780364402798_zb9bm",
+      "createdAt": "2026-06-02T01:40:02.798Z"
+    }
+  ],
+  "PLANS": [
+    {
+      "title": "第14周",
+      "type": "week",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-07",
+      "goals": [],
+      "id": "plan_1780364246126_poddg",
+      "createdAt": "2026-06-02T01:37:26.126Z",
+      "slots": [
+        {
+          "id": "slot_1780365896485_lgkyf",
+          "date": "2026-06-01",
+          "weekday": 0,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780365896485_e7f0o",
+          "date": "2026-06-02",
+          "weekday": 1,
+          "tasks": [
+            {
+              "id": "st_1780365918982_cypv2",
+              "text": "离散数学",
+              "done": false,
+              "createdAt": "2026-06-02T02:05:18.982Z"
+            },
+            {
+              "id": "st_1780365929984_r3617",
+              "text": "吃饭",
+              "done": false,
+              "createdAt": "2026-06-02T02:05:29.984Z"
+            }
+          ]
+        },
+        {
+          "id": "slot_1780365896485_wmhm3",
+          "date": "2026-06-03",
+          "weekday": 2,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780365896485_4u803",
+          "date": "2026-06-04",
+          "weekday": 3,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780365896485_90xo5",
+          "date": "2026-06-05",
+          "weekday": 4,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780365896485_boude",
+          "date": "2026-06-06",
+          "weekday": 5,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780365896485_s2akx",
+          "date": "2026-06-07",
+          "weekday": 6,
+          "tasks": []
+        }
+      ]
+    },
+    {
+      "title": "14",
+      "type": "week",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-07",
+      "goals": [],
+      "id": "plan_1780364640969_ne3un",
+      "slots": [
+        {
+          "id": "slot_1780402133143_wsrbw",
+          "date": "2026-06-01",
+          "weekday": 0,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780402133143_07zg8",
+          "date": "2026-06-02",
+          "weekday": 1,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780402133143_l129p",
+          "date": "2026-06-03",
+          "weekday": 2,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780402133143_u8akq",
+          "date": "2026-06-04",
+          "weekday": 3,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780402133143_n2aoq",
+          "date": "2026-06-05",
+          "weekday": 4,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780402133143_45sg4",
+          "date": "2026-06-06",
+          "weekday": 5,
+          "tasks": []
+        },
+        {
+          "id": "slot_1780402133143_2owjr",
+          "date": "2026-06-07",
+          "weekday": 6,
+          "tasks": []
+        }
+      ],
+      "createdAt": "2026-06-02T01:44:00.969Z"
+    },
+    {
+      "title": "123",
+      "type": "day",
+      "startDate": null,
+      "endDate": null,
+      "goals": [],
+      "id": "plan_1780364777726_1r6xw",
+      "slots": [
+        {
+          "id": "slot_1780365864491_0da8p",
+          "hour": 7,
+          "tasks": [
+            {
+              "id": "dt_1780365864491_28nu0",
+              "text": "吃饭",
+              "hour": 7,
+              "done": false
+            }
+          ]
+        }
+      ],
+      "createdAt": "2026-06-02T01:46:17.726Z"
+    },
+    {
+      "title": "2026寒假",
+      "type": "winter",
+      "startDate": null,
+      "endDate": null,
+      "goals": [
+        {
+          "id": "kt_1780365855334_hfurl",
+          "text": "离散数学",
+          "status": "todo",
+          "createdAt": "2026-06-02T02:04:15.334Z"
+        }
+      ],
+      "id": "plan_1780365824157_7dj5x",
+      "slots": [],
+      "createdAt": "2026-06-02T02:03:44.157Z"
+    },
+    {
+      "title": "大二下",
+      "type": "semester",
+      "startDate": null,
+      "endDate": null,
+      "goals": [
+        {
+          "id": "kt_1780368149909_dkhbg",
+          "text": "六级",
+          "status": "todo",
+          "createdAt": "2026-06-02T02:42:29.909Z"
+        }
+      ],
+      "id": "plan_1780365846479_wnbmd",
+      "slots": [],
+      "createdAt": "2026-06-02T02:04:06.479Z"
+    },
+    {
+      "title": "《给阿嫲的情书》",
+      "type": "break",
+      "startDate": null,
+      "endDate": null,
+      "goals": [],
+      "category": "movie",
+      "breakName": null,
+      "id": "plan_1780391062290_u2pt7",
+      "slots": [],
+      "createdAt": "2026-06-02T09:04:22.290Z"
+    }
+  ],
+  "exportedAt": "2026-06-26T15:43:56.621Z",
+  "dataVersion": 1
+}

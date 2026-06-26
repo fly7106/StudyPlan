@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>计划管理 - StudyPlan</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="css/bootstrap-custom.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script>(function(){try{var p=JSON.parse(localStorage.getItem('sp_prefs')||'{}');if(p.colorStyle==='morandi')document.documentElement.classList.add('morandi-theme');if(p.theme==='dark')document.documentElement.classList.add('dark-theme');else if(p.theme==='light')document.documentElement.classList.add('light-theme');else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.classList.add('dark-theme')}catch(e){}})();</script>
+  <style>
+    .plan-type-tabs { display:flex; gap:0.5rem; margin-bottom:1rem; }
+    .plan-type-tabs .btn { font-size:0.85rem; }
+    .plan-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; }
+    .plan-filter-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem; }
+    .plan-filter-btn { font-size:0.8rem; padding:4px 12px; border-radius:16px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-muted); cursor:pointer; transition:all 0.2s; }
+    .plan-filter-btn:hover { border-color:var(--primary); color:var(--primary); }
+    .plan-filter-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .plan-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1rem; }
+    .plan-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1rem; cursor:pointer; transition:all 0.2s; }
+    .plan-card:hover { box-shadow:0 4px 12px rgba(0,0,0,0.08); transform:translateY(-2px); }
+    .plan-card-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+    .plan-card-icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.9rem; color:#fff; flex-shrink:0; }
+    .plan-card-title { font-size:0.95rem; font-weight:600; flex-grow:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .plan-card-type { font-size:0.7rem; padding:2px 8px; border-radius:10px; background:var(--border); color:var(--text-muted); }
+    .plan-card-meta { display:flex; align-items:center; justify-content:space-between; margin-top:4px; }
+    .plan-card-date { font-size:0.75rem; color:var(--text-muted); }
+    .plan-card-progress { display:flex; align-items:center; gap:6px; }
+    .plan-card-progress-bar { flex-grow:1; height:6px; border-radius:3px; background:var(--border); overflow:hidden; }
+    .plan-card-progress-fill { height:100%; border-radius:3px; transition:width 0.3s; }
+    .plan-card-progress-text { font-size:0.75rem; color:var(--text-muted); min-width:32px; text-align:right; }
+    .plan-card-goals { font-size:0.75rem; color:var(--text-muted); margin-top:6px; }
+    .plan-empty-state { text-align:center; padding:4rem 1rem; }
+    .plan-empty-state i { font-size:3rem; color:var(--border); display:block; margin-bottom:1rem; }
+    .plan-empty-state h5 { font-weight:600; margin-bottom:0.5rem; }
+    .plan-empty-state p { font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem; max-width:400px; margin-left:auto; margin-right:auto; }
+  </style>
+</head>
+<body data-page="plans">
+  <header class="top-navbar"><div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div class="nav-brand"><a href="index.html" class="text-decoration-none d-flex align-items-center gap-2"><i class="bi bi-calendar-check" style="font-size:1.4rem;color:var(--primary)"></i><span class="brand-text fw-bold">StudyPlan</span></a></div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="nav-controls d-flex gap-1"><button class="btn" id="prevBtn"><i class="bi bi-chevron-left"></i></button><button class="btn" id="todayBtn">今</button><button class="btn" id="nextBtn"><i class="bi bi-chevron-right"></i></button></div>
+      <span id="viewTitle" class="fw-bold d-none d-sm-inline" style="min-width:120px"></span>
+      <div class="theme-switcher btn-group"><button class="btn theme-btn" data-theme="light"><i class="bi bi-sun"></i></button><button class="btn theme-btn" data-theme="dark"><i class="bi bi-moon"></i></button><button class="btn theme-btn active" data-theme="system"><i class="bi bi-display"></i></button></div>
+      <button class="btn btn-outline-secondary btn-sm d-md-none" id="sidebarToggle"><i class="bi bi-list"></i></button>
+    </div>
+  </div></header>
+  <div class="app-container">
+    <aside class="sidebar collapsed d-md-block" id="sidebar">
+      <nav class="sidebar-section" data-section="nav"><div class="sidebar-section-content" style="padding:.5rem">
+        <a href="index.html" class="nav-sidebar-link"><i class="bi bi-grid"></i> 仪表盘</a>
+        <a href="tasks.html" class="nav-sidebar-link"><i class="bi bi-check2-square"></i> 任务管理</a>
+        <a href="schedule.html" class="nav-sidebar-link"><i class="bi bi-calendar3"></i> 课程表</a>
+        <a href="timer.html" class="nav-sidebar-link"><i class="bi bi-stopwatch"></i> 番茄钟</a>
+        <a href="plans.html" class="nav-sidebar-link active"><i class="bi bi-journal-text"></i> 计划管理</a>
+        <a href="journal.html" class="nav-sidebar-link"><i class="bi bi-pen"></i> 感想日记</a>
+        <a href="stats.html" class="nav-sidebar-link"><i class="bi bi-bar-chart"></i> 数据统计</a>
+        <a href="settings.html" class="nav-sidebar-link"><i class="bi bi-gear"></i> 设置</a>
+      </div></nav>
+      <div class="sidebar-section" data-section="plans"><div class="sidebar-section-title" onclick="App.toggleSidebarSection('plans')"><i class="bi bi-list-check"></i> 我的计划 <i class="bi bi-chevron-down section-arrow"></i></div><div class="sidebar-section-content">
+        <button class="btn btn-outline-primary btn-sm w-100" id="addPlanBtn" onclick="App.openPlanModal()"><i class="bi bi-plus me-1"></i>新建计划</button>
+      </div></div>
+    </aside>
+    <main class="main-content" id="mainContent"><div id="viewContent"></div></main>
+  </div>
+  <footer class="footer-bar"><span>&copy; 2026 StudyPlan</span></footer>
+
+  <div class="modal fade" id="planModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+    <form id="planForm"><div class="modal-header"><h5 class="modal-title" id="planModalTitle">新建计划</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><div class="row g-3">
+      <div class="col-12"><label class="form-label">计划名称 <span class="text-danger">*</span></label><input type="text" class="form-control" name="title" required></div>
+      <div class="col-md-6"><label class="form-label">计划类型</label><select class="form-select" name="type" id="planTypeSelect"><option value="day">日计划</option><option value="week" selected>周计划</option><option value="month">月计划</option><option value="semester">学期计划</option><option value="year">年计划</option><option value="break">假期计划</option></select></div>
+      <div class="col-md-6" id="planCategorySection" style="display:none"><label class="form-label">计划类别</label><select class="form-select" name="category"><option value="travel">旅行出游</option><option value="fitness">健身运动</option><option value="reading">看书学习</option><option value="movie">看电影</option><option value="custom">自定义</option></select></div>
+      <div class="col-md-6"><label class="form-label">关联日期</label><input type="date" class="form-control" name="startDate"></div>
+      <div class="col-12" id="planEndDateSection"><label class="form-label">结束日期</label><input type="date" class="form-control" name="endDate"></div>
+      <div class="col-12"><label class="form-label">目标列表</label><div class="input-group mb-2"><input type="text" class="form-control" id="goalInput" placeholder="添加目标..."><button type="button" class="btn btn-outline-primary" id="addGoalBtn">添加</button></div><div id="goalList"></div></div>
+    </div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-danger me-auto d-none" id="planDeleteBtn" onclick="App.deletePlan()"><i class="bi bi-trash me-1"></i>删除</button><button type="button" class="btn btn-info d-none" id="planPreviewBtn" onclick="App.previewWeekPlan()"><i class="bi bi-calendar-week me-1"></i>预览周计划</button><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button><button type="submit" class="btn btn-primary">保存</button></div>
+    </form>
+  </div></div></div>
+
+  <div class="modal fade" id="semesterModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">学期管理</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><div class="d-flex justify-content-between align-items-center mb-3"><h6 class="fw-bold mb-0"><i class="bi bi-calendar3 me-2"></i>时间线</h6><div class="dropdown"><button class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-plus me-1"></i>添加</button><ul class="dropdown-menu"><li><a class="dropdown-item" href="#" onclick="App.addTimelineItem('semester');return false;">添加学期</a></li><li><a class="dropdown-item" href="#" onclick="App.addTimelineItem('break');return false;">添加假期</a></li></ul></div></div><div id="timelineList" class="timeline-list"></div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button><button type="button" class="btn btn-primary" id="saveTimelineBtn">保存</button></div>
+  </div></div></div>
+
+  <div class="modal fade" id="genericModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="genericModalTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="genericModalBody"></div></div></div></div>
+  <div class="modal fade" id="confirmModal" tabindex="-1"><div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content"><div class="modal-body text-center py-4"><i class="bi bi-exclamation-triangle text-warning" style="font-size:2rem"></i><p id="confirmMessage" class="mt-2 mb-0"></p></div><div class="modal-footer justify-content-center"><button class="btn btn-secondary btn-sm" id="confirmCancel">取消</button><button class="btn btn-danger btn-sm" id="confirmOk">确定</button></div></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script><script src="js/utils.js"></script><script src="js/db.js"></script>
+  <script src="js/task.js"></script><script src="js/schedule.js"></script><script src="js/timer.js"></script>
+  <script src="js/stats.js"></script><script src="js/plan.js"></script><script src="js/journal.js"></script>
+  <script src="js/views.js"></script><script src="js/gist.js"></script><script src="js/app.js"></script>
+  <script>App.init();</script>
+</body>
+</html>

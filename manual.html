@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyPlan 使用手册</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link href="css/bootstrap-custom.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #667eea;
+      --primary-dark: #5a67d8;
+      --accent: #764ba2;
+      --bg: #f7f8fc;
+      --card-bg: #ffffff;
+      --text: #2d3748;
+      --text-muted: #718096;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      margin: 0;
+      overflow: auto;
+      display: block;
+      height: auto;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('images/background2.jpg') center/cover no-repeat;
+      color: white;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+      animation: heroGlow 8s ease-in-out infinite alternate;
+    }
+    @keyframes heroGlow {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(5%, 5%); }
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero .subtitle {
+      font-size: 1.15rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0.9;
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .hero .version {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      position: relative;
+      backdrop-filter: blur(5px);
+    }
+
+    /* Nav */
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .toc-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.3rem;
+      padding: 0 1rem;
+    }
+    .toc a {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Content */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Sections */
+    .section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--bg);
+    }
+    .section-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--primary-dark);
+    }
+    p { margin-bottom: 0.7rem; }
+
+    /* Tables */
+    .table {
+      font-size: 0.88rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .table th {
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: none;
+    }
+    .table td { vertical-align: middle; }
+
+    /* Badges */
+    .badge-feature {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin: 0.15rem;
+    }
+    .badge-purple { background: #ede9fe; color: #7c3aed; }
+    .badge-blue { background: #dbeafe; color: #2563eb; }
+    .badge-green { background: #d1fae5; color: #059669; }
+    .badge-orange { background: #ffedd5; color: #ea580c; }
+    .badge-red { background: #fee2e2; color: #dc2626; }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+
+    /* Steps */
+    .step {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-text { flex: 1; font-size: 0.92rem; }
+
+    /* Kbd */
+    kbd {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      font-size: 0.8rem;
+      font-family: monospace;
+      box-shadow: 0 1px 0 #d1d5db;
+      color: #374151;
+    }
+
+    /* Tip box */
+    .tip {
+      background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.88rem;
+    }
+    .tip i { color: var(--primary); margin-right: 0.4rem; }
+
+    /* Feature grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+    .feature-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-2px); }
+    .feature-card i { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+    .feature-card .fc-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .feature-card .fc-desc { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Shortcut table */
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--bg);
+    }
+    .shortcut-row:last-child { border-bottom: none; }
+    .shortcut-keys { min-width: 120px; }
+
+    /* Footer */
+    .manual-footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .section { padding: 1.2rem; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <h1><img src="images/logo.png" alt="" style="height:2rem;width:2rem;vertical-align:middle;margin-right:0.3rem;filter:brightness(1.4)"> StudyPlan</h1>
+  <p class="subtitle">去做具体的事，然后稳稳托举自己</p>
+  <span class="version">v1.0 使用手册</span>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#quickstart">快速开始</a>
+    <a href="#tasks">任务管理</a>
+    <a href="#pomodoro">番茄钟</a>
+    <a href="#schedule">课程表</a>
+    <a href="#plans">计划模块</a>
+    <a href="#journal">感想日记</a>
+    <a href="#views">视图切换</a>
+    <a href="#stats">数据统计</a>
+    <a href="#settings">设置</a>
+    <a href="#shortcuts">快捷键</a>
+    <a href="#faq">常见问题</a>
+  </div>
+</nav>
+
+<main class="content">
+
+  <!-- ===== 快速开始 ===== -->
+  <section class="section" id="quickstart">
+    <div class="section-header">
+      <div class="section-icon" style="background: linear-gradient(135deg, #667eea20, #764ba220); color: #667eea;">
+        <i class="bi bi-rocket-takeoff"></i>
+      </div>
+      <div>
+        <h3 class="section-title">快速开始</h3>
+        <p class="section-desc">30 秒上手 StudyPlan</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">打开 <code>index.html</code>，浏览器直接运行，无需安装或服务器</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">点击顶部导航栏 <span class="badge-feature badge-purple">New</span> 按钮（或按 <kbd>N</kbd>）创建第一个任务</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">在左侧边栏「番茄钟」区域点击 <i class="bi bi-play-fill"></i> 开始专注计时</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">完成一个番茄后，全屏烟花庆祝动画会自动弹出</div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <h5><i class="bi bi-play-circle me-2"></i>功能演示</h5>
+      <video controls style="width:100%;max-width:600px;border-radius:8px;margin-top:0.5rem;" poster="images/video_poster.jpg">
+        <source src="media/demo.mp4" type="video/mp4">
+        您的浏览器不支持视频播放
+      </video>
+    </div>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      <strong>所有数据存储在浏览器本地</strong>，刷新页面不丢失。支持通过 GitHub Gist 云端同步（免费），也可使用「导出/导入」手动备份。
+    </div>
+
+    <h4>功能全景</h4>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <i class="bi bi-check2-square" style="color:#667eea"></i>
+        <div class="fc-title">任务管理</div>
+        <div class="fc-desc">创建、分类、重复、子任务、截止日提醒</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-stopwatch" style="color:#e53e3e"></i>
+        <div class="fc-title">番茄钟</div>
+        <div class="fc-desc">专注计时 + 全屏烟花庆祝 + 目标追踪</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-book" style="color:#38a169"></i>
+        <div class="fc-title">课程表</div>
+        <div class="fc-desc">周一到周日、单双周、冲突检测</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-list-check" style="color:#d69e2e"></i>
+        <div class="fc-title">计划模块</div>
+        <div class="fc-desc">日/周/月/学期/年/假期计划</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-journal-text" style="color:#805ad5"></i>
+        <div class="fc-title">感想日记</div>
+        <div class="fc-desc">文字 + 图片/视频 + 心情追踪</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-bar-chart-line" style="color:#3182ce"></i>
+        <div class="fc-title">数据统计</div>
+        <div class="fc-desc">任务完成率、专注时长、技能进度</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 任务管理 ===== -->
+  <section class="section" id="tasks">
+    <div class="section-header">
+      <div class="section-icon" style="background: #ede9fe; color: #7c3aed;">
+        <i class="bi bi-check2-square"></i>
+      </div>
+      <div>
+        <h3 class="section-title">任务管理</h3>
+        <p class="section-desc">创建、组织、追踪你的所有待办事项</p>
+      </div>
+    </div>
+
+    <h4><i class="bi bi-plus-circle"></i> 创建任务</h4>
+    <p>点击顶栏 <span class="badge-feature badge-purple">New</span> 按钮或使用快捷键 <kbd>N</kbd>，填写以下信息：</p>
+    <table class="table">
+      <thead><tr><th>字段</th><th>说明</th><th>是否必填</th></tr></thead>
+      <tbody>
+        <tr><td>标题</td><td>任务名称</td><td><span class="badge-feature badge-red">必填</span></td></tr>
+        <tr><td>备注</td><td>任务详细描述</td><td>可选</td></tr>
+        <tr><td>截止日期</td><td>到期时间，过期自动标红</td><td>可选</td></tr>
+        <tr><td>预计时长</td><td>估计需要的分钟数</td><td>可选</td></tr>
+        <tr><td>优先级</td><td><span class="badge-feature badge-red">高</span> <span class="badge-feature badge-orange">中</span> <span class="badge-feature badge-green">低</span></td><td>默认中</td></tr>
+        <tr><td>分类</td><td>课业 / 考试 / 项目 / 生活 / 其他</td><td>默认其他</td></tr>
+        <tr><td>重复</td><td>每天 / 每周(指定星期) / 每月 / 工作日</td><td>不重复</td></tr>
+        <tr><td>关联课程</td><td>绑定到课程表中的某门课</td><td>可选</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-arrow-repeat"></i> 任务状态流转</h4>
+    <p>点击任务状态图标即可切换：</p>
+    <p style="text-align:center; font-size:1.1rem;">
+      <span class="badge-feature badge-gray">待办 todo</span>
+      <i class="bi bi-arrow-right"></i>
+      <span class="badge-feature badge-blue">进行中 doing</span>
+      <i class="bi bi-arrow-right"></i>
+      <span class="badge-feature badge-green">已完成 done</span>
+      <i class="bi bi-arrow-left"></i>
+      <span class="badge-feature badge-gray">待办</span>
+    </p>
+    <p>过期未完成的任务会自动变为 <span class="badge-feature badge-red">overdue 已逾期</span>，点击可恢复为「进行中」。</p>
+
+    <h4><i class="bi bi-diagram-3"></i> 子任务</h4>
+    <p>编辑已有任务时，可以添加子任务。子任务继承父任务的关联课程，完成进度会自动计算并显示在父任务卡片上。</p>
+
+    <h4><i class="bi bi-funnel"></i> 快速添加</h4>
+    <p>左侧边栏「闪电添加」区域，输入标题后按 <kbd>Enter</kbd> 即可一键创建任务。</p>
+
+    <h4><i class="bi bi-calendar-week"></i> 侧边栏信息</h4>
+    <ul>
+      <li><strong>今日任务</strong>：显示最多 5 个今日到期的任务</li>
+      <li><strong>DDL 倒计时</strong>：按截止日期排序，颜色标记紧急程度（红/黄/绿）</li>
+    </ul>
+  </section>
+
+  <!-- ===== 番茄钟 ===== -->
+  <section class="section" id="pomodoro">
+    <div class="section-header">
+      <div class="section-icon" style="background: #fee2e2; color: #dc2626;">
+        <i class="bi bi-stopwatch"></i>
+      </div>
+      <div>
+        <h3 class="section-title">番茄钟</h3>
+        <p class="section-desc">专注计时 + 任务绑定 + 全屏庆祝动画</p>
+      </div>
+    </div>
+
+    <h4><i class="bi bi-volume-up"></i> 提示音效</h4>
+    <p>番茄钟完成时播放提示音：</p>
+    <audio controls style="width:100%;max-width:400px;">
+      <source src="media/alert.mp3" type="audio/mpeg">
+      您的浏览器不支持音频播放
+    </audio>
+
+    <h4><i class="bi bi-play-fill"></i> 基本操作</h4>
+    <table class="table">
+      <thead><tr><th>按钮</th><th>功能</th><th>快捷键</th></tr></thead>
+      <tbody>
+        <tr><td><i class="bi bi-play-fill"></i></td><td>开始专注（弹出任务绑定选择）</td><td><kbd>T</kbd></td></tr>
+        <tr><td><i class="bi bi-pause-fill"></i></td><td>暂停当前计时</td><td><kbd>T</kbd></td></tr>
+        <tr><td><i class="bi bi-stop-fill"></i></td><td>停止并放弃本次</td><td>—</td></tr>
+        <tr><td><i class="bi bi-skip-forward-fill"></i></td><td>跳过当前阶段</td><td>—</td></tr>
+        <tr><td><i class="bi bi-gear"></i></td><td>打开番茄钟设置</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-link-45deg"></i> 任务绑定</h4>
+    <p>开始计时时会弹出任务选择器，选择一个任务后，完成的专注时长会自动累加到该任务的「实际用时」。也可以选择「不绑定」。</p>
+
+    <h4><i class="bi bi-trophy"></i> 全屏庆祝动画</h4>
+    <p>每次专注完成，屏幕会展示：</p>
+    <ul>
+      <li>Canvas 烟花粒子系统（8发烟花 + 金色余烬飘落）</li>
+      <li>星空深蓝背景 + 冲击波环 + 奖杯光芒</li>
+      <li>数字滚动计数器（本次专注 + 今日累计）</li>
+      <li>进度条（对比今日目标）</li>
+      <li>动态鼓励语（根据完成进度分三档，支持自定义）</li>
+      <li>连击徽章（连续完成 3/5 个番茄触发 🔥）</li>
+      <li>胜利旋律音效 + 标题栏闪烁提醒</li>
+    </ul>
+
+    <h4><i class="bi bi-sliders"></i> 可配置项</h4>
+    <table class="table">
+      <thead><tr><th>设置项</th><th>默认值</th><th>范围</th></tr></thead>
+      <tbody>
+        <tr><td>专注时长</td><td>25 分钟</td><td>1 - 120 分钟</td></tr>
+        <tr><td>短休息时长</td><td>5 分钟</td><td>1 - 30 分钟</td></tr>
+        <tr><td>长休息时长</td><td>15 分钟</td><td>1 - 60 分钟</td></tr>
+        <tr><td>循环几次后长休息</td><td>4 次</td><td>1 - 10 次</td></tr>
+        <tr><td>今日专注目标</td><td>8 小时</td><td>0.5 - 24 小时</td></tr>
+        <tr><td>本月专注目标</td><td>200 小时</td><td>1 - 1000 小时</td></tr>
+        <tr><td>本学期专注目标</td><td>1000 小时</td><td>1 - 10000 小时</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-chat-quote"></i> 自定义鼓励语</h4>
+    <p>在番茄钟设置底部展开「自定义鼓励语」编辑器，分三档：</p>
+    <ul>
+      <li><span class="badge-feature badge-gray">低进度</span> 专注不足 30% 时显示</li>
+      <li><span class="badge-feature badge-blue">中进度</span> 专注 30% - 70% 时显示</li>
+      <li><span class="badge-feature badge-orange">高进度</span> 专注超过 70% 时显示</li>
+    </ul>
+    <p>每档可自由添加、删除、修改，支持多句随机显示。</p>
+  </section>
+
+  <!-- ===== 课程表 ===== -->
+  <section class="section" id="schedule">
+    <div class="section-header">
+      <div class="section-icon" style="background: #d1fae5; color: #059669;">
+        <i class="bi bi-book"></i>
+      </div>
+      <div>
+        <h3 class="section-title">课程表</h3>
+        <p class="section-desc">按周排列、支持单双周、学期时间线</p>
+      </div>
+    </div>
+
+    <h4><i class="bi bi-plus-circle"></i> 添加课程</h4>
+    <p>点击侧边栏「今日课程」→「管理课程表」，在课程列表中点击「添加课程」。</p>
+    <table class="table">
+      <thead><tr><th>字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>课程名称</td><td>如「高等数学」</td></tr>
+        <tr><td>教师</td><td>授课教师姓名</td></tr>
+        <tr><td>教室</td><td>上课地点</td></tr>
+        <tr><td>星期</td><td>周一 ~ 周日</td></tr>
+        <tr><td>节次</td><td>第 1 ~ 11 节（对应 08:00 - 21:50）</td></tr>
+        <tr><td>周类型</td><td>每周 / 仅单周 / 仅双周</td></tr>
+        <tr><td>上课周</td><td>如「1-8,10」表示第1-8周和第10周</td></tr>
+        <tr><td>颜色</td><td>自动随机分配，8 种预设色</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-exclamation-triangle"></i> 冲突检测</h4>
+    <p>添加课程时，系统自动检测时间冲突（同一天、同一节次、周次重叠），发现冲突时会提示用户确认是否仍要保存。</p>
+
+    <h4><i class="bi bi-calendar-range"></i> 学期时间线</h4>
+    <p>在侧边栏「数据管理」→「学期设置」中配置：</p>
+    <ul>
+      <li>可添加多个学期和假期时间段</li>
+      <li>每个时间段有名称、开始日期、结束日期</li>
+      <li>学期内自动计算第几周，假期期间课程表自动隐藏</li>
+      <li>周视图顶部有下拉框可切换到指定周次</li>
+    </ul>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      <strong>假期模式</strong>：当日期落在假期时间段内，日视图和周视图会自动切换为假期计划分类卡片（旅行、健身、阅读、电影、自定义）。
+    </div>
+
+    <h4><i class="bi bi-clock"></i> 节次时间对照</h4>
+    <table class="table table-sm">
+      <thead><tr><th>节次</th><th>时间</th><th>节次</th><th>时间</th></tr></thead>
+      <tbody>
+        <tr><td>第1节</td><td>08:00 - 08:50</td><td>第7节</td><td>16:30 - 17:20</td></tr>
+        <tr><td>第2节</td><td>09:00 - 09:50</td><td>第8节</td><td>17:30 - 18:20</td></tr>
+        <tr><td>第3节</td><td>10:10 - 11:00</td><td>第9节</td><td>19:00 - 19:50</td></tr>
+        <tr><td>第4节</td><td>11:10 - 12:00</td><td>第10节</td><td>20:00 - 20:50</td></tr>
+        <tr><td>第5节</td><td>14:30 - 15:20</td><td>第11节</td><td>21:00 - 21:50</td></tr>
+        <tr><td>第6节</td><td>15:30 - 16:20</td><td colspan="2"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 计划模块 ===== -->
+  <section class="section" id="plans">
+    <div class="section-header">
+      <div class="section-icon" style="background: #fef3c7; color: #d97706;">
+        <i class="bi bi-list-check"></i>
+      </div>
+      <div>
+        <h3 class="section-title">计划模块</h3>
+        <p class="section-desc">日 / 周 / 月 / 学期 / 年 / 假期计划</p>
+      </div>
+    </div>
+
+    <h4><i class="bi bi-grid"></i> 计划类型与对应视图</h4>
+    <table class="table">
+      <thead><tr><th>类型</th><th>视图</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge-feature badge-blue">日计划</span></td><td>时间轴</td><td>7:00-22:00 按小时排列任务</td></tr>
+        <tr><td><span class="badge-feature badge-green">周计划</span></td><td>7天时间轴</td><td>每天按小时定位任务，进度条</td></tr>
+        <tr><td><span class="badge-feature badge-purple">月计划</span></td><td>日历网格</td><td>点击任意一天添加任务</td></tr>
+        <tr><td><span class="badge-feature badge-orange">学期计划</span></td><td>看板</td><td>待办 / 进行中 / 已完成 三列</td></tr>
+        <tr><td><span class="badge-feature badge-red">年计划</span></td><td>看板</td><td>三列看板拖拽管理</td></tr>
+        <tr><td><span class="badge-feature badge-gray">假期计划</span></td><td>分类卡片</td><td>旅行 / 健身 / 阅读 / 电影 / 自定义</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-compass"></i> 假期计划分类</h4>
+    <p>假期期间（如暑假、寒假），日视图和周视图会显示分类卡片：</p>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0;">
+      <span class="badge-feature" style="background:#fee2e2;color:#dc2626"><i class="bi bi-geo-alt"></i> 旅行出游</span>
+      <span class="badge-feature" style="background:#ccfbf1;color:#0d9488"><i class="bi bi-heart-pulse"></i> 健身运动</span>
+      <span class="badge-feature" style="background:#dbeafe;color:#2563eb"><i class="bi bi-book"></i> 看书学习</span>
+      <span class="badge-feature" style="background:#d1fae5;color:#059669"><i class="bi bi-film"></i> 看电影</span>
+      <span class="badge-feature" style="background:#fef9c3;color:#a16207"><i class="bi bi-star"></i> 自定义</span>
+    </div>
+    <p>点击卡片即可创建该分类下的新假期计划。</p>
+
+    <h4><i class="bi bi-kanban"></i> 看板视图操作</h4>
+    <p>学期/年计划使用看板视图，三列分别为「待办」「进行中」「已完成」。点击列底部的「+」添加任务，点击任务可将其移到下一列。</p>
+  </section>
+
+  <!-- ===== 感想日记 ===== -->
+  <section class="section" id="journal">
+    <div class="section-header">
+      <div class="section-icon" style="background: #ede9fe; color: #7c3aed;">
+        <i class="bi bi-journal-text"></i>
+      </div>
+      <div>
+        <h3 class="section-title">感想日记</h3>
+        <p class="section-desc">记录心情、插入照片视频、标签管理</p>
+      </div>
+    </div>
+
+    <h4><i class="bi bi-pencil-square"></i> 写日记</h4>
+    <p>点击侧边栏「写感想」按钮，填写以下内容：</p>
+    <table class="table">
+      <thead><tr><th>字段</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>日期</td><td>必填，默认今天</td></tr>
+        <tr><td>心情</td><td>6种：开心 <span style="font-size:1.2rem">😄</span> / 兴奋 <span style="font-size:1.2rem">🤩</span> / 一般 <span style="font-size:1.2rem">😐</span> / 疲惫 <span style="font-size:1.2rem">😴</span> / 难过 <span style="font-size:1.2rem">😢</span> / 生气 <span style="font-size:1.2rem">😤</span></td></tr>
+        <tr><td>标题</td><td>日记标题</td></tr>
+        <tr><td>内容</td><td>自由文本</td></tr>
+        <tr><td>标签</td><td>按 Enter 添加，如「学习」「运动」</td></tr>
+        <tr><td>图片/视频</td><td>支持 JPG、PNG、GIF、MP4，最大 50MB</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-images"></i> 三种子视图</h4>
+    <p>侧边栏「感想」区域的下拉菜单可切换：</p>
+    <ul>
+      <li><strong>时间线</strong>：按日期垂直排列所有日记，显示心情、标题、内容摘要、标签、媒体数量</li>
+      <li><strong>心情统计</strong>：柱状图（心情分布）+ 折线图（30天心情趋势），使用 Chart.js 渲染</li>
+      <li><strong>照片墙</strong>：所有日记中的图片/视频网格展示，悬停显示日期，点击跳转日记</li>
+    </ul>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      媒体文件存储在浏览器的 IndexedDB 中（不同于其他数据的 localStorage），支持较大的文件。注意：媒体文件不会通过 Gist 云同步传输。
+    </div>
+  </section>
+
+  <!-- ===== 视图切换 ===== -->
+  <section class="section" id="views">
+    <div class="section-header">
+      <div class="section-icon" style="background: #dbeafe; color: #2563eb;">
+        <i class="bi bi-calendar3"></i>
+      </div>
+      <div>
+        <h3 class="section-title">视图切换</h3>
+        <p class="section-desc">日 / 周 / 月 / 年四种日历视图</p>
+      </div>
+    </div>
+
+    <table class="table">
+      <thead><tr><th>视图</th><th>快捷键</th><th>显示内容</th></tr></thead>
+      <tbody>
+        <tr><td><strong>日视图</strong></td><td><kbd>Shift</kbd>+<kbd>1</kbd></td><td>7:00-21:00 时间轴，课程卡片 + 任务定位 + 假期分类卡片</td></tr>
+        <tr><td><strong>周视图</strong></td><td><kbd>Shift</kbd>+<kbd>2</kbd></td><td>7天时间轴网格，课程表 + 任务 + 周次下拉选择器</td></tr>
+        <tr><td><strong>月视图</strong></td><td><kbd>Shift</kbd>+<kbd>3</kbd></td><td>日历网格，每日任务列表 + DDL 标记 + 点击跳转日视图</td></tr>
+        <tr><td><strong>年视图</strong></td><td><kbd>Shift</kbd>+<kbd>4</kbd></td><td>12个月卡片，每张显示任务数、DDL 数、迷你日历</td></tr>
+      </tbody>
+    </table>
+
+    <p>使用顶栏的 <i class="bi bi-chevron-left"></i> / <i class="bi bi-chevron-right"></i> 切换日期，点击「今天」回到当前日期。</p>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      周视图顶部会显示当前学期的周次（如「第8周」），假期期间会显示假期名称。
+    </div>
+  </section>
+
+  <!-- ===== 数据统计 ===== -->
+  <section class="section" id="stats">
+    <div class="section-header">
+      <div class="section-icon" style="background: #dbeafe; color: #2563eb;">
+        <i class="bi bi-bar-chart-line"></i>
+      </div>
+      <div>
+        <h3 class="section-title">数据统计</h3>
+        <p class="section-desc">任务完成率、专注趋势、技能进度</p>
+      </div>
+    </div>
+
+    <p>在日/周/月/年视图的主内容区域顶部，会显示 4 个统计卡片：</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <i class="bi bi-list-task" style="color:#667eea"></i>
+        <div class="fc-title">任务总数</div>
+        <div class="fc-desc">所有未删除的任务数量</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-check-circle" style="color:#38a169"></i>
+        <div class="fc-title">已完成</div>
+        <div class="fc-desc">状态为 done 的任务数</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-exclamation-circle" style="color:#e53e3e"></i>
+        <div class="fc-title">已逾期</div>
+        <div class="fc-desc">过期未完成的任务数</div>
+      </div>
+      <div class="feature-card">
+        <i class="bi bi-stopwatch" style="color:#3182ce"></i>
+        <div class="fc-title">今日专注</div>
+        <div class="fc-desc">今天番茄钟总分钟数</div>
+      </div>
+    </div>
+
+    <h4><i class="bi bi-graph-up"></i> 图表面板</h4>
+    <ul>
+      <li><strong>任务分类分布</strong>：环形图，按课业/考试/项目/生活/其他分类</li>
+      <li><strong>每周每日专注</strong>：柱状图，最近7天每天的专注分钟数</li>
+      <li><strong>任务完成率</strong>：进度条 + 折线图，本周完成百分比趋势</li>
+      <li><strong>技能学习进度</strong>：进度条，Python / JavaScript / Java / C++ / SQL / Git / 算法</li>
+    </ul>
+  </section>
+
+  <!-- ===== 设置 ===== -->
+  <section class="section" id="settings">
+    <div class="section-header">
+      <div class="section-icon" style="background: #f1f5f9; color: #475569;">
+        <i class="bi bi-gear"></i>
+      </div>
+      <div>
+        <h3 class="section-title">设置与数据管理</h3>
+        <p class="section-desc">主题、学期配置、云同步、数据备份</p>
+      </div>
+    </div>
+
+    <h4><i class="bi bi-palette"></i> 主题切换</h4>
+    <p>顶栏右侧三个按钮：</p>
+    <table class="table">
+      <thead><tr><th>图标</th><th>模式</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><i class="bi bi-sun"></i></td><td>浅色</td><td>白色背景，适合日间使用</td></tr>
+        <tr><td><i class="bi bi-moon"></i></td><td>深色</td><td>深蓝紫色背景，护眼</td></tr>
+        <tr><td><i class="bi bi-display"></i></td><td>跟随系统</td><td>自动匹配操作系统的明暗模式</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-calendar-range"></i> 学期设置</h4>
+    <p>侧边栏「数据管理」→「学期设置」，管理学期时间线：</p>
+    <ul>
+      <li>点击「添加时间段」新增学期或假期</li>
+      <li>每个时间段可设置名称、开始日期、结束日期</li>
+      <li>支持多个学期连续配置（如大一上、寒假、大一下、暑假）</li>
+      <li>编辑和删除已有时间段</li>
+    </ul>
+
+    <h4><i class="bi bi-cloud"></i> GitHub Gist 云端同步</h4>
+    <p>支持通过 GitHub Gist（免费）实现跨设备数据同步。一台电脑上传后，其他设备可以下载恢复。</p>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">打开 <a href="https://github.com/settings/tokens" target="_blank">GitHub Token 页面</a>，点击 <strong>Generate new token (classic)</strong></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Note 填「StudyPlan」，<strong>勾选 gist 权限</strong>，点击 Generate token 并复制</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">在侧边栏「云同步」区域粘贴 Token，点击「保存」</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">点击「上传」将数据同步到云端（首次自动创建 Gist）</div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-text">在另一台设备上粘贴同一个 Token，点击「下载」即可恢复数据</div>
+    </div>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      <strong>安全性</strong>：Token 仅存储在浏览器本地，不会发送到任何第三方服务器。Gist 为私有，只有你自己能访问。如果怀疑泄露，立即到 GitHub 撤销并重新生成。
+    </div>
+
+    <h4><i class="bi bi-phone"></i> 手机访问</h4>
+    <p>通过本地服务器，手机和电脑在同一个 WiFi 下即可访问：</p>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">电脑上双击 <code>启动服务.bat</code>（或在终端运行 <code>node js/server.js</code>）</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">终端会显示电脑 IP 地址（如 <code>http://192.168.1.100:5500</code>）</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">手机浏览器输入该地址即可访问</div>
+    </div>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      手机和电脑的 localStorage 数据相互独立。建议使用 Gist 云同步在设备间传输数据，或使用导出/导入功能。
+    </div>
+
+    <h4><i class="bi bi-download"></i> 数据备份与恢复</h4>
+    <table class="table">
+      <thead><tr><th>操作</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge-feature badge-blue">导出</span></td><td>将所有数据下载为 JSON 文件（<code>studyplan_backup_日期.json</code>）</td></tr>
+        <tr><td><span class="badge-feature badge-green">导入</span></td><td>选择之前导出的 JSON 文件恢复数据</td></tr>
+        <tr><td><span class="badge-feature badge-purple">云同步</span></td><td>通过 GitHub Gist 上传/下载数据，实现跨设备同步</td></tr>
+        <tr><td><span class="badge-feature badge-orange">清理旧数据</span></td><td>删除30天前已完成的任务 + 90天前的番茄记录</td></tr>
+        <tr><td><span class="badge-feature badge-red">重置全部</span></td><td>清除所有数据并刷新页面（不可逆）</td></tr>
+      </tbody>
+    </table>
+
+    <h4><i class="bi bi-play-circle"></i> 导入示例数据看效果</h4>
+    <p>项目根目录下附带了一个 <code>导入示例.json</code> 文件，包含预设的任务、课程表、番茄钟记录等示例数据，方便你快速体验系统的完整功能。</p>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">打开系统，进入 <strong>设置</strong> 页面</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">在"数据管理"区域，点击 <span class="badge-feature badge-green">导入</span> 按钮</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">选择项目根目录下的 <code>导入示例.json</code> 文件</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">导入成功后页面会自动刷新，即可看到预设的任务、课程表、番茄钟等数据</div>
+    </div>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      <strong>提示</strong>：导入会覆盖当前所有数据。建议先导出备份，再导入示例数据。导入后可自由修改、删除示例数据，不会影响系统功能。
+    </div>
+  </section>
+
+  <!-- ===== 快捷键 ===== -->
+  <section class="section" id="shortcuts">
+    <div class="section-header">
+      <div class="section-icon" style="background: #f1f5f9; color: #475569;">
+        <i class="bi bi-keyboard"></i>
+      </div>
+      <div>
+        <h3 class="section-title">键盘快捷键</h3>
+        <p class="section-desc">按 <kbd>?</kbd> 随时查看</p>
+      </div>
+    </div>
+
+    <table class="table">
+      <thead><tr><th>快捷键</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>N</kbd></td><td>新建任务</td></tr>
+        <tr><td><kbd>T</kbd></td><td>开始/暂停番茄钟</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>关闭所有弹窗</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>切换到上一个/下一个时间段</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>1</kbd></td><td>切换到日视图</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>2</kbd></td><td>切换到周视图</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>3</kbd></td><td>切换到月视图</td></tr>
+        <tr><td><kbd>Shift</kbd>+<kbd>4</kbd></td><td>切换到年视图</td></tr>
+        <tr><td><kbd>?</kbd></td><td>显示快捷键帮助</td></tr>
+      </tbody>
+    </table>
+
+    <div class="tip">
+      <i class="bi bi-lightbulb"></i>
+      快捷键在输入框、文本框、下拉框中自动禁用，避免干扰输入。
+    </div>
+  </section>
+
+  <!-- ===== 常见问题 ===== -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <div class="section-icon" style="background: #fef3c7; color: #d97706;">
+        <i class="bi bi-question-circle"></i>
+      </div>
+      <div>
+        <h3 class="section-title">常见问题</h3>
+        <p class="section-desc">遇到问题看这里</p>
+      </div>
+    </div>
+
+    <h4>Q: 数据会丢失吗？</h4>
+    <p>刷新页面、关闭浏览器不会丢失。但清除浏览器数据会丢失。建议使用「导出」功能备份，或配置 GitHub Gist 云同步实现自动备份。</p>
+
+    <h4>Q: 需要联网吗？</h4>
+    <p>首次加载需要网络下载 Bootstrap 和 Chart.js 的 CDN 资源。之后可以离线使用（如果浏览器有缓存）。云同步功能需要联网。纯前端应用，没有后端服务器。</p>
+
+    <h4>Q: 手机上能用吗？</h4>
+    <p>可以。响应式设计适配手机浏览器。电脑上启动本地服务器后，手机在同一 WiFi 下输入电脑 IP 地址即可访问。手机上侧边栏通过左上角汉堡菜单 <i class="bi bi-list"></i> 打开/关闭。手机和电脑的数据相互独立，可通过 Gist 云同步传输数据。</p>
+
+    <h4>Q: 为什么周数计算不对？</h4>
+    <p>请检查「学期设置」中的学期开始日期是否正确。周数从学期开始日期自动计算，第1周 = 开始日期所在周。</p>
+
+    <h4>Q: 换了浏览器/电脑怎么办？</h4>
+    <p>两种方式：1) 在旧设备上导出 JSON 文件，传到新设备后导入；2) 在旧设备配置 GitHub Gist 云同步并上传，在新设备用同一个 Token 下载即可。</p>
+
+    <h4>Q: 番茄钟的烟花动画太卡怎么办？</h4>
+    <p>烟花使用 Canvas 渲染，性能依赖设备 GPU。如果卡顿，可以等待几秒后点击按钮关闭，不影响数据记录。</p>
+
+    <h4>Q: 图片/视频存在哪里？</h4>
+    <p>感想日记中的图片和视频存储在浏览器 IndexedDB 中（与 localStorage 分开）。清除浏览器数据时会一并删除。媒体文件不会通过 Gist 云同步传输。</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="manual-footer">
+    <p><i class="bi bi-calendar-check"></i> StudyPlan v1.0 · 大学生学习规划助手</p>
+    <p>&copy; 2026 StudyPlan - 大学生学习生活规划助手 | 版权所有</p>
+    <p>纯前端 · 无需安装 · 数据本地存储 · 支持 Gist 云同步</p>
+    <a href="index.html" class="btn btn-primary btn-sm mt-2"><i class="bi bi-house me-1"></i>返回首页</a>
+  </footer>
+
+</main>
+
+<script>
+// TOC active state
+const tocLinks = document.querySelectorAll('.toc a');
+const sections = document.querySelectorAll('.section');
+const toc = document.querySelector('.toc');
+
+function updateToc() {
+  let current = '';
+  sections.forEach(s => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top <= 120) current = s.id;
+  });
+  tocLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateToc);
+updateToc();
+
+// Smooth scroll
+tocLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
